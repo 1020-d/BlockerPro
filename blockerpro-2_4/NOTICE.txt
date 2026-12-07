@@ -1,0 +1,13 @@
+BlockerPro bundles the following third-party material.
+
+Ad blocking data
+  The list of ad/tracker domains (rules_ads.json) and generic ad-container selectors (adselectors.json)
+  are derived from EasyList and EasyPrivacy (https://easylist.to), licensed under GPLv3+ / CC BY-SA 3.0.
+
+Fonts (all under the SIL Open Font License 1.1 unless noted)
+  Inter - Rasmus Andersson
+  Pixelify Sans - Stefie Justprince
+  Luckiest Guy - Astigmatic (Apache 2.0)
+  Sansita - Omnibus-Type
+  Open Sans Condensed - Steve Matteson (Apache 2.0)
+  Monocraft - Idrees Hassan (https://github.com/IdreesInc/Monocraft)
