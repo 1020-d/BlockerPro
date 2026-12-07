@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme: light dark; --bg: #fff; --fg: #202124; --sub: #5f6368; --link: #1a73e8; --btn: #1a73e8; --btn-fg: #fff; --icon: #9aa0a6; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #202124; --fg: #e8eaed; --sub: #9aa0a6; --link: #8ab4f8; --btn: #8ab4f8; --btn-fg: #202124; --icon: #9aa0a6; }
+    }
+    html, body { margin: 0; height: 100%; }
+    body { background: var(--bg); color: var(--fg); font: 15px/1.5 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; cursor: default; user-select: none; }
+    .wrap { box-sizing: border-box; max-width: 600px; margin: 0 auto; padding: 14vh 24px 24px; }
+    .icon { display: block; width: 72px; height: 72px; margin: 0 0 26px; color: var(--icon); }
+    h1 { font-size: 1.5rem; font-weight: 500; margin: 0 0 14px; letter-spacing: 0; }
+    .sub { color: var(--sub); margin: 0 0 12px; font-size: 1rem; }
+    .code { color: var(--sub); font-size: .8125rem; margin-top: 22px; }
+    .row { margin-top: 30px; display: flex; align-items: center; gap: 20px; }
+    .btn { background: var(--btn); color: var(--btn-fg); border: 0; border-radius: 18px; padding: 9px 22px; font: inherit; font-size: .875rem; font-weight: 500; cursor: pointer; }
+    #cap { position: fixed; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; margin: 0; background: transparent; color: transparent; caret-color: transparent; outline: none; user-select: text; pointer-events: none; }
+    a { color: var(--link); text-decoration: none; font-size: .875rem; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <svg class="icon" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="8" y="12" width="56" height="48" rx="8"/>
+      <circle cx="26" cy="32" r="2.4" fill="currentColor" stroke="none"/>
+      <circle cx="46" cy="32" r="2.4" fill="currentColor" stroke="none"/>
+      <path d="M24 49c3.5-5.5 20.5-5.5 24 0"/>
+    </svg>
+    <h1>Aw, Snap!</h1>
+    <p class="sub">Something went wrong while displaying this webpage.</p>
+    <div class="code" id="code">Error code: STATUS_ACCESS_VIOLATION</div>
+    <div class="row"><button class="btn" id="reload">Reload</button><a href="#" id="learn">Learn more</a></div>
+  </div>
+  <input id="cap" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-hidden="true" tabindex="-1">
+  <script src="fakeerror.js"></script>
+</body>
+</html>

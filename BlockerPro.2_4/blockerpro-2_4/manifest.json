@@ -1,0 +1,84 @@
+{
+  "manifest_version": 3,
+  "name": "BlockerPro",
+  "version": "2.4",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArSisNB7Ow2IAMwJPfA8wx1LxRlxTu9MjOq6Noknuc2kqdu0t5ZuNEb7Ug4tzFnZ4myDwSvPhF1y5RfntJdB9QblCardx2CGh0+Ejysa1gODuMqTj01emjJiElV8kPNemwZAMi+QKrzUC9Jew0p72vNM6aShifggTmDN/HnBQb/2aMhE+e9TexzrhDTxwxEkAM95BrTUtOMwdIlgZoVikjHjti8OJzY08lNRPTnVqsGFmGYeeM/qb05UWluOmviuxjG5q0PXaEaL1LThH8FH7mQTgv/Ohx6RZDjaa4ynUiRs3gNwNr6vlApYKuI/8UN2mLVtl6IBt61XqCRUbY5bM1wIDAQAB",
+  "description": "Blocks words (in what you type and what others write), web pages, and more.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "downloads",
+    "downloads.ui",
+    "offscreen",
+    "alarms",
+    "declarativeNetRequest",
+    "tabs",
+    "webNavigation"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "BlockerPro"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "fontstacks.js",
+        "matcher.js",
+        "smartcore.js",
+        "smartwords.js",
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.youtube-nocookie.com/*"
+      ],
+      "js": [
+        "ytads.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ads",
+        "enabled": false,
+        "path": "rules_ads.json"
+      }
+    ]
+  },
+  "commands": {
+    "lock-blockerpro": {
+      "suggested_key": { "default": "Alt+Q" },
+      "description": "Lock or unlock BlockerPro and every blocked website with one key. Works on every page, including the new tab page."
+    }
+  }
+}

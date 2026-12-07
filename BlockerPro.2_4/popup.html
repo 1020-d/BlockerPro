@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html class="popup-page">
+<head>
+  <meta charset="utf-8">
+  <title>BlockerPro</title>
+  <link rel="stylesheet" href="shared.css">
+  <script src="fontstacks.js"></script>
+  <script src="fontdb.js"></script>
+  <script src="shared.js"></script>
+</head>
+<body class="popup">
+
+  <div class="shell" id="shell">
+
+    <!-- PIN / password screen -->
+    <div id="lock" class="lock-screen hidden">
+      <div class="brand"><span class="logo"></span><span class="brand-text"><span class="brand-name">Blocker<span class="pro">Pro</span></span><span class="ver"></span></span></div>
+      <div class="lock-ico" data-icon="lock" data-size="26"></div>
+      <p id="lockPrompt" class="muted small">Enter your PIN to continue</p>
+      <div id="lockInput"></div>
+      <div id="err" class="err"></div>
+    </div>
+
+    <!-- Main screen -->
+    <div id="main" class="hidden">
+      <header class="top">
+        <div class="left">
+          <div class="brand"><span class="logo"></span><span class="brand-text"><span class="brand-name">Blocker<span class="pro">Pro</span></span><span class="ver"></span></span></div>
+          <label class="enable-row"><span>Enable/disable extension</span><input type="checkbox" class="switch" id="enabled"></label>
+          <div id="timerText" class="timer-text hidden"></div>
+        </div>
+        <div class="btns" style="flex-wrap:nowrap">
+          <button class="icon-btn" id="lockNow" aria-label="Lock" data-icon="lock"></button>
+          <button class="icon-btn" id="openSettings" aria-label="Settings" data-icon="settings"></button>
+        </div>
+      </header>
+
+      <div id="notice" class="notice hidden">
+        <span class="fluid">A BlockerPro backup was found in Downloads. Restore it in settings first so it isn't overwritten.</span>
+        <div class="btns">
+          <button class="btn sm" id="noticeRestore">Open settings</button>
+          <button class="btn ghost sm" id="noticeFresh">Start fresh</button>
+        </div>
+      </div>
+
+      <section class="card" data-key="words" style="margin-bottom:0">
+        <div class="card-top">
+          <div class="section-title">Blocked words <span class="badge" id="count">0</span></div>
+          <button class="collapse-btn" aria-label="Collapse section"></button>
+        </div>
+
+        <div class="sub-actions">
+          <button class="btn ghost sm danger-text" id="clearAll"><span data-icon="trash" data-size="14"></span>Clear all</button>
+        </div>
+        <div class="row">
+          <input id="word" type="text" placeholder="Add or find a word" autocomplete="off">
+          <button class="btn" id="add"><span data-icon="plus" data-size="15"></span>Add</button>
+        </div>
+        <div id="list" class="chips"></div>
+        <div id="empty" class="muted small" style="margin-top:10px">No blocked words yet.</div>
+
+        <div class="btns stretch" style="margin-top:12px">
+          <button class="btn ghost sm" id="export"><span data-icon="download" data-size="14"></span>Export</button>
+          <button class="btn ghost sm" id="importFile"><span data-icon="upload" data-size="14"></span>Import</button>
+          <button class="btn ghost sm" id="importPaste"><span data-icon="clipboard" data-size="14"></span>Paste</button>
+        </div>
+        <input type="file" id="fileInput" accept=".json,.txt,application/json,text/plain" class="hidden">
+        <div id="pasteWrap" class="reveal"><div class="rinner">
+          <div id="pasteBox" style="margin-top:10px">
+            <textarea id="pasteText" placeholder="Paste an exported backup, or words separated by commas / new lines"></textarea>
+            <button class="btn sm block" id="doPaste" style="margin-top:8px">Import pasted list</button>
+          </div>
+        </div></div>
+        <div id="status" class="status"></div>
+      </section>
+
+      <section class="card" data-key="sites" style="margin-top:10px;margin-bottom:0">
+        <div class="card-top">
+          <div class="section-title">Blocked pages <span class="badge" id="siteCount">0</span></div>
+          <button class="collapse-btn" aria-label="Collapse section"></button>
+        </div>
+
+        <div class="sub-actions">
+          <button class="btn ghost sm danger-text" id="siteClearAll"><span data-icon="trash" data-size="14"></span>Clear all</button>
+        </div>
+        <div class="row">
+          <input id="siteWord" type="text" placeholder="Add or find a website or page" autocomplete="off" spellcheck="false">
+          <button class="btn" id="siteAdd"><span data-icon="plus" data-size="15"></span>Add</button>
+        </div>
+        <div id="siteList" class="chips small"></div>
+        <div id="siteEmpty" class="muted small" style="margin-top:10px">No blocked pages yet.</div>
+
+        <div class="btns stretch" style="margin-top:12px">
+          <button class="btn ghost sm" id="siteExport"><span data-icon="download" data-size="14"></span>Export</button>
+          <button class="btn ghost sm" id="siteImportFile"><span data-icon="upload" data-size="14"></span>Import</button>
+          <button class="btn ghost sm" id="siteImportPaste"><span data-icon="clipboard" data-size="14"></span>Paste</button>
+        </div>
+        <input type="file" id="siteFileInput" accept=".json,.txt,application/json,text/plain" class="hidden">
+        <div id="sitePasteWrap" class="reveal"><div class="rinner">
+          <div style="margin-top:10px">
+            <textarea id="sitePasteText" placeholder="Websites or page addresses, separated by commas / new lines"></textarea>
+            <button class="btn sm block" id="siteDoPaste" style="margin-top:8px">Import pasted list</button>
+          </div>
+        </div></div>
+        <div id="siteStatus" class="status"></div>
+      </section>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
